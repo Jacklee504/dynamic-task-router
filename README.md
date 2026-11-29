@@ -42,7 +42,7 @@ dtr                   # or open the interactive terminal UI
 To call DTR from your assistant, register it as an MCP server:
 
 ```bash
-claude mcp add dynamic-task-router -- dtr-mcp   # Claude Code
+claude mcp add -s user dynamic-task-router -- dtr-mcp   # Claude Code, all projects
 codex mcp add dynamic-task-router -- dtr-mcp    # Codex
 ```
 

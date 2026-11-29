@@ -27,8 +27,11 @@ approval that prompts for writes: `dtr_pipeline` defaults to in-place write on t
 ## Claude Code lead
 
 ```sh
-claude mcp add dynamic-task-router -- dtr-mcp
+claude mcp add -s user dynamic-task-router -- dtr-mcp
 ```
+
+`-s user` makes DTR available in every project; without it, Claude Code adds
+the server to the current project only.
 
 Keep the DTR server local. It relies on each installed provider CLI’s existing
 authentication and never receives or stores provider API keys.
