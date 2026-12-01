@@ -1,5 +1,7 @@
 # Dynamic Task Router
 
+[![Dynamic Task Router MCP server](https://glama.ai/mcp/servers/Jacklee504/dynamic-task-router/badges/score.svg)](https://glama.ai/mcp/servers/Jacklee504/dynamic-task-router)
+
 Send each coding task to the cheapest model that can handle it safely,
 without leaving the chat you are working in.
 
