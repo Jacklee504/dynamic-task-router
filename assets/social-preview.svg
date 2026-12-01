@@ -1,25 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
   <!-- Source of social-preview.png (GitHub social preview and the docs site's Open Graph image). -->
-  <rect width="1280" height="640" fill="#0f172a"/>
-  <rect x="0" y="0" width="1280" height="8" fill="#38bdf8"/>
+  <defs>
+    <radialGradient id="glow" cx="1" cy="0" r="0.9">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="#0b1120"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
 
-  <text x="80" y="128" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#f8fafc">Dynamic Task Router</text>
-  <text x="80" y="196" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#cbd5e1">Send each coding task to the cheapest model</text>
-  <text x="80" y="242" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#cbd5e1">that can handle it safely.</text>
-
-  <rect x="80" y="292" width="1120" height="208" rx="14" fill="#020617" stroke="#1e293b" stroke-width="2"/>
-  <circle cx="112" cy="322" r="7" fill="#f87171"/>
-  <circle cx="136" cy="322" r="7" fill="#fbbf24"/>
-  <circle cx="160" cy="322" r="7" fill="#34d399"/>
-  <g font-family="Menlo, Monaco, 'Courier New', monospace" font-size="24">
-    <text x="112" y="372" fill="#94a3b8">lookup</text>
-    <text x="330" y="372" fill="#e2e8f0">"Which function formats currency?"</text>
-    <text x="112" y="410" fill="#38bdf8">  → claude-haiku · low effort</text>
-    <text x="112" y="454" fill="#94a3b8">review</text>
-    <text x="330" y="454" fill="#e2e8f0">"Security review of src/users.py"</text>
-    <text x="112" y="490" fill="#f472b6">  → claude-sonnet · high effort</text>
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="80" y="132" font-size="64" font-weight="700" fill="#f8fafc" letter-spacing="-1">Dynamic Task Router</text>
+    <text x="80" y="188" font-size="30" fill="#94a3b8">Send each coding task to the cheapest model that can handle it safely.</text>
   </g>
 
-  <text x="80" y="572" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#94a3b8">Claude Code · Codex · any MCP client</text>
-  <text x="1200" y="572" text-anchor="end" font-family="Menlo, Monaco, 'Courier New', monospace" font-size="26" fill="#38bdf8">npm i -g dynamic-task-router</text>
+  <rect x="80" y="244" width="1120" height="240" rx="16" fill="#111a2e" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="120" y1="364" x2="1160" y2="364" stroke="#1e293b" stroke-width="1.5"/>
+
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748b" letter-spacing="2.5">
+    <text x="120" y="294">LOOKUP</text>
+    <text x="120" y="410">SECURITY REVIEW</text>
+  </g>
+  <g font-family="Menlo, Monaco, 'Courier New', monospace" font-size="24">
+    <text x="120" y="330" fill="#e2e8f0">"Which function formats currency?"</text>
+    <text x="1160" y="330" text-anchor="end" fill="#38bdf8">→ claude-haiku · low effort</text>
+    <text x="120" y="446" fill="#e2e8f0">"Find the worst issue in src/users.py"</text>
+    <text x="1160" y="446" text-anchor="end" fill="#f472b6">→ claude-sonnet · high effort</text>
+  </g>
+
+  <text x="80" y="556" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" fill="#64748b">Claude Code · Codex · any MCP client</text>
+  <text x="1200" y="556" text-anchor="end" font-family="Menlo, Monaco, 'Courier New', monospace" font-size="24" fill="#38bdf8">npm i -g dynamic-task-router</text>
 </svg>
