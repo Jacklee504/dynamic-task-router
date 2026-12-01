@@ -1,0 +1,3 @@
+# Documentation site build output (.github/scripts/assemble-site.sh and mkdocs build).
+site-src/
+site/
