@@ -1,5 +1,6 @@
 site_name: Dynamic Task Router
-site_description: Route each coding task to the cheapest model that can handle it safely, from Claude Code, Codex, or any MCP client.
+site_description: Dynamic Task Router sends each coding task from Claude Code, Codex, or any MCP client to the cheapest model that can handle it safely, read-only by default.
+site_author: Jacklee504
 site_url: https://jacklee504.github.io/dynamic-task-router/
 repo_url: https://github.com/Jacklee504/dynamic-task-router
 repo_name: Jacklee504/dynamic-task-router
@@ -11,6 +12,8 @@ strict: true
 
 theme:
   name: material
+  # Adds schema.org structured data to the home page for search engines.
+  custom_dir: overrides
   features:
     - content.code.copy
     - navigation.sections
@@ -34,6 +37,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Get started:
+      - FAQ: faq.md
       - MCP server: mcp.md
       - Terminal UI: tui.md
       - Troubleshooting: troubleshooting.md

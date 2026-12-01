@@ -1,0 +1,22 @@
+# Dynamic Task Router (DTR)
+
+> A local MCP server and CLI that sends each coding task from Claude Code, Codex, or any MCP client to the cheapest model that can handle it safely, runs it read-only, and returns a short handoff instead of a transcript.
+
+DTR classifies each delegated task by role, difficulty and risk, then picks a model and reasoning effort for it. Routine work such as lookups goes to fast, cheap models; risky work such as security reviews gets a stronger model. It runs tasks through the CLIs the user is already signed in to (Claude Code, Codex, Google Antigravity, OpenCode), and can also use OpenRouter, Featherless, free models, and local Ollama models. Routes are read-only by default; writes need an explicit scope and can run in an isolated git worktree. Free to use under the PolyForm Shield License 1.0.0.
+
+Install: `npm install -g dynamic-task-router`, then `claude mcp add -s user dynamic-task-router -- dtr-mcp` (Claude Code) or `codex mcp add dynamic-task-router -- dtr-mcp` (Codex).
+
+## Docs
+
+- [Overview and example](https://jacklee504.github.io/dynamic-task-router/): what DTR does, with two real routes
+- [FAQ](https://jacklee504.github.io/dynamic-task-router/faq/): cheaper models for simple tasks, subagent context, free and local models, safety
+- [MCP server](https://jacklee504.github.io/dynamic-task-router/mcp/): the 17 MCP tools and how a client should use them
+- [Routing](https://jacklee504.github.io/dynamic-task-router/routing/): how models and effort are chosen
+- [Providers](https://jacklee504.github.io/dynamic-task-router/providers/): supported CLIs and APIs
+- [Benchmark](https://jacklee504.github.io/dynamic-task-router/evals/): measuring whether routing pays off
+
+## Links
+
+- [npm package](https://www.npmjs.com/package/dynamic-task-router)
+- [GitHub (docs and issues)](https://github.com/Jacklee504/dynamic-task-router)
+- Official MCP registry: io.github.Jacklee504/dynamic-task-router

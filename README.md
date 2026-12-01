@@ -87,13 +87,27 @@ claude mcp add -s user dynamic-task-router -- dtr-mcp   # Claude Code, all proje
 codex mcp add dynamic-task-router -- dtr-mcp    # Codex
 ```
 
-See [MCP](docs/mcp.md) for other clients. When a newer version is published,
+See [MCP](docs/mcp.md) for other clients and the [FAQ](docs/faq.md) for common
+questions. When a newer version is published,
 `dtr` prints a one-line notice (checked at most once a day; set
 `DTR_NO_UPDATE_CHECK=1` to turn it off). Update with
 `npm install -g dynamic-task-router`. Model profiles update separately and
 automatically through `dtr update-models`. To check whether routing pays off with your own models,
 run `dtr benchmark --dry-run`, then `dtr benchmark --free` to try it at no
 cost; see [benchmark](docs/evals.md#benchmark).
+
+## How is this different?
+
+- **From setting a cheaper model on your subagents:** a fixed model is a guess
+  made in advance. DTR decides per task, gives risky work a stronger model,
+  works across providers, and returns a short handoff instead of the
+  transcript.
+- **From second-opinion servers:** those ask the models you name. DTR picks
+  the model for you, and `dtr_fanout` gives a second opinion from an
+  independent model family when you want one.
+- **From API model routers:** those choose a model for a single prompt. DTR
+  delegates coding tasks to the CLIs you are signed in to, read-only, and
+  runs any writes in an isolated git worktree.
 
 ## How it works
 

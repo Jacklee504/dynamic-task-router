@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <!-- Source of social-preview.png (GitHub social preview and the docs site's Open Graph image). -->
+  <rect width="1280" height="640" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#38bdf8"/>
+
+  <text x="80" y="128" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#f8fafc">Dynamic Task Router</text>
+  <text x="80" y="196" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#cbd5e1">Send each coding task to the cheapest model</text>
+  <text x="80" y="242" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#cbd5e1">that can handle it safely.</text>
+
+  <rect x="80" y="292" width="1120" height="208" rx="14" fill="#020617" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="112" cy="322" r="7" fill="#f87171"/>
+  <circle cx="136" cy="322" r="7" fill="#fbbf24"/>
+  <circle cx="160" cy="322" r="7" fill="#34d399"/>
+  <g font-family="Menlo, Monaco, 'Courier New', monospace" font-size="24">
+    <text x="112" y="372" fill="#94a3b8">lookup</text>
+    <text x="330" y="372" fill="#e2e8f0">"Which function formats currency?"</text>
+    <text x="112" y="410" fill="#38bdf8">  → claude-haiku · low effort</text>
+    <text x="112" y="454" fill="#94a3b8">review</text>
+    <text x="330" y="454" fill="#e2e8f0">"Security review of src/users.py"</text>
+    <text x="112" y="490" fill="#f472b6">  → claude-sonnet · high effort</text>
+  </g>
+
+  <text x="80" y="572" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#94a3b8">Claude Code · Codex · any MCP client</text>
+  <text x="1200" y="572" text-anchor="end" font-family="Menlo, Monaco, 'Courier New', monospace" font-size="26" fill="#38bdf8">npm i -g dynamic-task-router</text>
+</svg>
