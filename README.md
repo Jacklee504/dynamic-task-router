@@ -26,6 +26,41 @@ transcript.
   as they ship, adds new and free models provisionally, and grades every model
   from real outcomes.
 
+## Example
+
+Two real routes in a small repository. A trivial lookup goes to a fast model
+at low effort; a high-risk security review gets a stronger model at high
+effort. Each returns a short handoff, not a transcript.
+
+```text
+$ dtr route --complexity trivial --task "Which function in src/format.ts formats currency?" --files src/format.ts
+dtr: selected claude-haiku (claude/haiku, low)
+dtr: worker route started for researcher
+dtr: worker route completed
+STATUS: done – `formatMoney(value, currency = "USD")` at `src/format.ts:5` formats currency, using `Intl.NumberFormat` with `en-US` and `style: "currency"`.
+PATHS: inspected `src/format.ts`. Nothing was changed.
+CHECK: not run. This was a read-only lookup.
+RISK: none
+
+$ dtr route --role reviewer --risk high --task "Security review of src/users.py. Report the worst issue and the fix." --files src/users.py
+dtr: selected claude-sonnet (claude/sonnet, high)
+dtr: worker route started for reviewer
+dtr: worker route completed
+STATUS: done. Worst issue: SQL injection at `src/users.py:3`. `find_user` concatenates `email` into the query, so crafted input can alter the lookup or expose other database data. This is critical if callers pass untrusted input.
+
+Fix (not applied):
+
+`cur.execute("SELECT id, name FROM users WHERE email = ?", (email,))`
+
+Use `?` for sqlite3; psycopg and common MySQL drivers use `%s`. Keep the parameter tuple.
+
+PATHS: inspected `src/users.py`
+
+CHECK: not run; static read-only review (plan mode).
+
+RISK: Database driver and callers uninspected; confirm placeholder style and add an injection regression test. No plan file written; no changes made.
+```
+
 ## Quick start
 
 DTR needs Node.js 22.12 or later.
