@@ -36,7 +36,8 @@ dtr usage --cwd /path/to/repo
 
 `dtr start` prints the compact dispatch contract without a model call. `dtr route`
 accepts a 100-word `--task` and optional `--files` path list, then selects one
-target. `dtr select` is dry-run only. `dtr fanout`
+target; add `--model <id>` to use that model instead, under the same safety
+rules. `dtr select` is dry-run only. `dtr fanout`
 selects independent families. `--model` accepts a configured model ID
 (recommended) or configured model name for an explicit direct run. Executions
 are read-only where the host provides a verified read-only mode. Antigravity is

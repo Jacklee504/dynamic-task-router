@@ -14,7 +14,9 @@ Provide an optional comma-separated `--scope` allowlist to narrow the write boun
 dtr pipeline --template implement-review --write --scope src/execution,tests/execution --role implementer --prompt "Fix the confirmed state-sync defect and add regression tests"
 ```
 
-Before the worker starts, DTR verifies the target repository is Git and clean, acquires locks or prepares the worktree, and prints execution metadata:
+Git is how DTR checks every change, so writes are refused in a folder that is not a repository or has no commits; to start one, run `git init && git add -A && git commit -m baseline`.
+
+Before the worker starts, DTR verifies the target is a clean Git repository with at least one commit, acquires locks or prepares the worktree, and prints execution metadata:
 
 ```text
 dtr: run=<id>

@@ -27,6 +27,22 @@ and a context window. Claude and Codex subscription quota is intentionally
 unavailable: DTR does not scrape private account pages or invent remaining
 allowance. If an active run cannot be aborted, DTR reports that state honestly;
 only processes owned by the current TUI session can receive cancellation.
+
+## Common Claude worker failures
+
+- **"Claude's shell sandbox could not start…"**: DTR ran inside another
+  sandbox, usually because an assistant such as Codex ran the `dtr` CLI in its
+  own sandboxed shell. macOS does not let Claude start its command sandbox
+  inside another one, so every command the worker tried failed with
+  `sandbox_apply: Operation not permitted`. Call DTR through its MCP server
+  (`dtr_run`, `dtr_pipeline`) instead; DTR does not turn Claude's sandbox off.
+- **"Claude sign-in has expired"**: run `claude` in a terminal, sign in again,
+  and retry.
+- **"This route is read-only"** on an implementation task: `dtr_run`,
+  `dtr_dispatch` and `dtr route` never change files. Use `dtr_pipeline` with
+  template `implement-review` and `write: true` to have a worker make the
+  change.
+
 ## Provider diagnostics
 
 Use the local, read-only diagnostic before changing configuration:

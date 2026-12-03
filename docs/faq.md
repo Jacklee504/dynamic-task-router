@@ -38,6 +38,17 @@ Claude Code, Codex, Google Antigravity or OpenCode. Register DTR in Codex with
 Claude model, and the other way round. To restrict a task to particular
 providers, pass `allowedProviders`.
 
+## Can I choose which model DTR uses?
+
+Yes. DTR picks the model by default, but you can name one: pass `model` to
+`dtr_run` or `dtr_dispatch` (for example `codex-terra` or `sonnet`), use
+`implementationModel` and `reviewModel` in a pipeline, or run
+`dtr route --model <id>` on the command line. In the terminal UI, `/model`
+sets it for the session and `/route --model <id>` for one task. A chosen model
+still has to pass the same safety rules; if it cannot handle the task, DTR
+says why rather than using another model. An unknown name gets suggestions,
+such as `claude-haiku` for `hiaku`. `dtr models` lists every model ID.
+
 ## Can I use free or local models for coding tasks?
 
 Yes. DTR can route to OpenCode's free models, OpenRouter's free models (with an

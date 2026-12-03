@@ -87,7 +87,9 @@ claude mcp add -s user dynamic-task-router -- dtr-mcp   # Claude Code, all proje
 codex mcp add dynamic-task-router -- dtr-mcp    # Codex
 ```
 
-See [MCP](docs/mcp.md) for other clients and the [FAQ](docs/faq.md) for common
+DTR picks the model for each task; to choose one yourself, pass `model` from
+your assistant or add `--model <id>` to `dtr route`. See [MCP](docs/mcp.md)
+for other clients and the [FAQ](docs/faq.md) for common
 questions. When a newer version is published,
 `dtr` prints a one-line notice (checked at most once a day; set
 `DTR_NO_UPDATE_CHECK=1` to turn it off). Update with

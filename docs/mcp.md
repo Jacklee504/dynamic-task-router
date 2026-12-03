@@ -56,6 +56,32 @@ runs.
 recent run IDs and marks conversations that can be resumed. Continuity uses a
 short DTR handoff and inherited file paths, not a provider-native session.
 
+## Choosing the model yourself
+
+`dtr_run`, `dtr_dispatch`, `dtr_prepare`, and `dtr_select` accept an optional
+`model`: a model ID from `dtr_models` (for example `codex-terra`) or the
+provider's own model name. DTR then uses that model instead of routing, so one
+assistant can hand work to Codex, Antigravity, OpenCode or Ollama by name
+without you opening each one. Safety rules still apply: if the model is not
+allowed for the task, for example its role score is too low for a high-risk
+task or it may not see private code, the call fails with the reason instead of
+running a different model. `dtr_select` with `model` checks this without
+running anything. The CLI equivalent is `dtr route --model <id>`.
+
+`dtr_pipeline` takes `implementationModel` and `reviewModel` to choose the
+model for each stage; the reviewer must come from a different model family.
+A pipeline does not take a single `model`.
+
+Single routes (`dtr_run`, `dtr_dispatch`) are read-only. For an implementation
+task, their response includes a `note` saying so and pointing to
+`dtr_pipeline` with `write: true`.
+
+Assistants should call DTR through these MCP tools rather than running the
+`dtr` CLI in their own shell. A sandboxed shell, such as Codex's, stops Claude
+workers from running any command.
+
+## Inputs
+
 `dtr_prepare`, `dtr_run`, `dtr_fanout`, and `dtr_pipeline` accept an optional
 `files` array of at most eight relative paths. It is a path list, never source
 content. The schema validates the 100-word task limit and path boundary; the

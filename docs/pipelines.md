@@ -27,6 +27,23 @@ dtr pipeline --template implement-review --write \
 Omit both stage pins for normal automatic routing. A reviewer pin must provide
 a model family different from the implementation worker.
 
+To choose exact models instead of providers, use `--implementation-model` and
+`--review-model` (MCP: `implementationModel` and `reviewModel`). Each takes a
+model ID from `dtr models` or the provider's own model name:
+
+```sh
+dtr pipeline --template implement-review --write \
+  --implementation-model claude-opus \
+  --review-model codex-terra \
+  --prompt "Implement the confirmed focused change and return verification evidence"
+```
+
+A chosen model must still pass every safety rule for its stage, such as the
+role score the task's risk requires, and the reviewer must come from a
+different model family than the stage it reviews. If either fails, the run
+stops with the reason rather than using another model. A pipeline does not
+accept a single model for all stages.
+
 Adapters that expose `worktreeScopedWrite` (Antigravity and Codex) can be pinned
 as implementation providers only in isolated or branch write mode with an
 explicit non-root write scope. They are not native-sandboxed writers: DTR

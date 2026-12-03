@@ -17,7 +17,7 @@ Normal text submits an AUTO-routed, read-only task. Slash commands are parsed
 locally and deterministically:
 
 ```text
-/route <task> [--files path1,path2]
+/route [--model <id>] <task> [--files path1,path2]
 /fanout <task> [--files path1,path2]
 /pipeline <task> [--files path1,path2]
 /models
@@ -53,6 +53,8 @@ locally and deterministically:
 `/provider`, `/model`, `/effort`, and `/mode` are session-only overrides. They
 are not written to YAML and still pass through normal model eligibility,
 privacy, locality, cost, and read-only checks. Reset any one with `auto`.
+`/model` accepts a model ID or the provider's own model name (for example
+`sonnet`); an unknown name lists the closest model IDs to try.
 Each of them confirms the resulting session state, for example
 `Model override cleared - mode:auto - provider:codex - model:auto - effort:auto`.
 
@@ -106,6 +108,13 @@ starts a fresh conversation, while `/new <task>` also submits its first task.
 fan-out or pipeline mode so plain text can be used for follow-ups.
 `/detach` remains an alias for starting fresh on the next task. `/runs` reads
 temporary DTR status records and `/run <id>` inspects one without attaching.
+Each run shows the model that handled it and how long it took; runs started in
+the current session also show their task text, which DTR does not save.
+`/route --model <id>`, `/reply --model <id>`, and `/new --model <id>` use that
+model for one task without changing the `/model` setting. `/models` groups
+models by provider, available ones first, and marks the `/model` choice with ★.
+On `/result`, with the prompt empty, ↑/↓ scroll the text, PgUp/PgDn move a
+page, and Home/End jump to the start or end.
 A follow-up cannot start until the attached run has completed successfully.
 Fan-out and pipeline routes require `/detach` or `/new` first.
 
